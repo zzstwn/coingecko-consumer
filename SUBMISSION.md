@@ -42,6 +42,7 @@ target Solana retail failure modes: thin DEX liquidity, FDV/unlock overhangs,
 abandoned memes far below ATH.
 
 ## Links
+- Live demo: https://zzstwn.github.io/coingecko-consumer/
 - Repo: https://github.com/zzstwn/coingecko-consumer
 - Demo video: <upload swaplight-demo.mp4 to YouTube/Loom, paste link here>
 - Run locally: python3 -m http.server 8000 → http://localhost:8000

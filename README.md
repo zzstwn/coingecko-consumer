@@ -14,6 +14,8 @@ check explained like a friend would, not like a trading terminal.
 ![Live BONK check — yellow light](screenshots/02-live-bonk.png)
 ![Sample risky token — red light](screenshots/03-sample-red.png)
 
+**Live demo: https://zzstwn.github.io/coingecko-consumer/**
+
 ## Run it (30 seconds, zero dependencies)
 
 ```bash
