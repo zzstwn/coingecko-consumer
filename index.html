@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapLight — check a Solana token before you swap</title>
+<meta name="description" content="Paste a Solana token name or contract address and get a plain-language traffic-light safety check powered by CoinGecko data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+    <h1>SwapLight</h1>
+    <p class="tagline">Check a Solana token <em>before</em> you swap — in plain language, no charts degree required.</p>
+  </header>
+
+  <section class="card search-card">
+    <label for="query">Token name, symbol, or Solana contract address</label>
+    <div class="search-row">
+      <input id="query" type="text" placeholder="e.g. bonk — or paste a mint address like DezXAZ8z…" autocomplete="off" spellcheck="false">
+      <button id="check" type="button">Check token</button>
+    </div>
+    <div class="quick">
+      <span>Try:</span>
+      <button type="button" class="chip" data-q="solana">SOL</button>
+      <button type="button" class="chip" data-q="bonk">BONK</button>
+      <button type="button" class="chip" data-q="dogwifhat">WIF</button>
+      <button type="button" class="chip" data-q="jupiter">JUP</button>
+      <button type="button" class="chip sample" id="demo">Offline sample demo</button>
+    </div>
+    <div id="results" class="results" hidden></div>
+    <p id="status" class="status" role="status"></p>
+    <details class="keybox">
+      <summary>Optional: use your own CoinGecko API key (higher rate limits)</summary>
+      <p>SwapLight works keyless on CoinGecko's free public API. If you hit rate limits,
+         paste a free Demo/Analyst key — it is stored only in your browser
+         (<code>localStorage</code>) and sent only to <code>api.coingecko.com</code>.</p>
+      <div class="search-row">
+        <input id="apikey" type="password" placeholder="COINGECKO_API_KEY (optional)" autocomplete="off">
+        <button id="savekey" type="button">Save key</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="report" class="card report" hidden>
+    <div class="report-head">
+      <img id="token-img" alt="" width="48" height="48" hidden>
+      <div>
+        <h2 id="token-name"></h2>
+        <p id="token-sub" class="muted"></p>
+      </div>
+      <div class="lightbox" aria-label="Traffic light verdict">
+        <span class="lamp red" id="lamp-red"></span>
+        <span class="lamp yellow" id="lamp-yellow"></span>
+        <span class="lamp green" id="lamp-green"></span>
+      </div>
+    </div>
+    <p id="headline" class="headline"></p>
+    <p id="score-line" class="muted"></p>
+    <div id="checks" class="checks"></div>
+    <div id="stats" class="stats"></div>
+    <p id="links" class="links"></p>
+    <p class="disclaimer">SwapLight is an educational checklist, not financial advice.
+       A green light means "no obvious red flags in CoinGecko data" — it cannot see
+       rug-pull intent, holder concentration, or mint/freeze authority. Always verify
+       the contract address on Solscan before swapping.</p>
+  </section>
+
+  <footer>
+    <p>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> ·
+       Built for the Superteam Long Tail Consumer Apps track · Solana tokens</p>
+  </footer>
+</main>
+<script src="logic.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
